@@ -2,54 +2,47 @@
 
 ## Run the project
 
-The connected Figma Make backend changed the scaffold from Vite to Next.js. The
-site uses React, Next.js App Router, Tailwind CSS v4, and managed Payload storage.
+MNB Info is a standalone Next.js App Router site using React and Tailwind CSS v4.
 
-Use the Node version listed in `.mise.toml`. In the connected Make workspace,
-the preview starts automatically. In a compatible workspace with the managed
-Payload runtime provisioned, the npm script equivalents are:
+Use the Node version listed in `.mise.toml` (`>=24.22.3` or `>=26.13.1`):
 
 ```sh
-npm install
-npm run dev
+pnpm install
+pnpm dev
 # Production build / serve:
-npm run build
-npm start
+pnpm build
+pnpm start
 ```
-
-The repository lockfile uses pnpm. A standalone checkout without the managed
-backend cannot store submissions; use the connected Make workspace for live
-forms. Do not copy platform credentials into local files.
 
 ## Project structure
 
 - `src/app/(frontend)/`: homepage, blog, article details, topic index and
-  categories, About, Contact, Privacy Policy, Disclaimer, sitemap and robots.
-- `src/components/`: masthead, menus, search, artwork, cards, shared sections
+  categories, About, Contact, Privacy Policy, Disclaimer, and sitemap.
+- `src/app/robots.ts`: robots.txt route.
+- `src/components/`: masthead, menus, search, artwork, cards, shared sections,
   and forms.
 - `src/data/articles.ts`: supplied article previews and topic taxonomy.
-- `src/collections/Submissions.ts`: staff-only contact and newsletter records.
-- `src/app/(frontend)/submission-actions.ts`: validated server-side form writes.
+- `src/app/(frontend)/submission-actions.ts`: validated server-side form
+  handlers (optional `CONTACT_WEBHOOK_URL` / `NEWSLETTER_WEBHOOK_URL`).
 - `src/lib/`: metadata and form validation helpers.
-- `public/editorial/`: compressed article artwork.
+- `public/editorial/`: article artwork.
 
 ## Publish and maintain
 
-- In the article data file, add the verified date (`YYYY-MM-DD`), byline,
-  and actual article sections. Reading time is calculated from the article text.
+- In `src/data/articles.ts`, add the verified date (`YYYY-MM-DD`), byline, and
+  actual article sections. Reading time is calculated from the article text.
   Preview URLs are marked `noindex` and excluded from the sitemap until they have
-  a date and body. Set `featured: true` on genuinely published articles. Republish
-  after source changes.
+  a date and body. Set `featured: true` on genuinely published articles.
 - Author profile links to `https://x.com/Anvayeem` via `authorProfileUrl` in
   `src/components/Editorial.tsx` (also used as the default footer X link). Add
   the remaining public profile URLs via `NEXT_PUBLIC_MNB_YOUTUBE`,
   `NEXT_PUBLIC_MNB_LINKEDIN`, and `NEXT_PUBLIC_MNB_TELEGRAM`. Override the X link
   with `NEXT_PUBLIC_MNB_X` if needed.
-- Set `NEXT_PUBLIC_SITE_URL` to the canonical public origin if it differs from
-  the Make-provided URL. Review the privacy and disclaimer copy before launch.
-- Editors can review submissions in Payload Admin under **Audience**. Storage
-  handles the contact inbox and signup list; it does not send notifications or
-  newsletter campaigns.
+- Set `NEXT_PUBLIC_SITE_URL` to your production origin (e.g. your Hostinger
+  domain) so canonical URLs, sitemap, and Open Graph links resolve correctly.
+- Set `CONTACT_WEBHOOK_URL` and/or `NEWSLETTER_WEBHOOK_URL` to connect the
+  contact and newsletter forms to an external webhook or form service.
+- Optional analytics: set `NEXT_PUBLIC_GA_ID` to enable Google Analytics.
 
 ## Heading and title guidelines
 

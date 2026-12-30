@@ -1,7 +1,5 @@
 'use server'
 
-import { getPayload } from 'payload'
-import config from '@payload-config'
 import { contactFields, emailError } from '@/lib/submission-input'
 
 export type FormResult = { status: 'idle' | 'success' | 'error'; message: string; fields?: Record<string, string> }
@@ -22,9 +20,18 @@ export async function sendMessage(_: FormResult, form: FormData): Promise<FormRe
   if (data.email && validEmail !== true) fields.email = validEmail
   if (Object.keys(fields).length) return { status: 'error', message: 'Check the highlighted fields and try again.', fields }
   if (value(form, 'website')) return { status: 'error', message: 'This message could not be submitted.' }
+
+  const webhook = process.env.CONTACT_WEBHOOK_URL
+  if (!webhook) {
+    return { status: 'error', message: 'Direct form submissions are not configured yet. Please reach out to @Anvayeem on X.' }
+  }
   try {
-    const payload = await getPayload({ config })
-    await payload.create({ collection: 'contact-messages', data, overrideAccess: false, context: { editorialSubmission: true }, depth: 0 })
+    const response = await fetch(webhook, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    })
+    if (!response.ok) throw new Error('Request failed')
     return { status: 'success', message: 'Thanks. Your message was received.' }
   } catch {
     return { status: 'error', message: 'Your message could not be saved. Please try again later.' }
@@ -35,11 +42,20 @@ export async function subscribe(_: FormResult, form: FormData): Promise<FormResu
   const email = value(form, 'email').toLowerCase()
   if (email.length > 254 || emailError(email) !== true) return { status: 'error', message: 'Enter a valid email address.' }
   if (value(form, 'website')) return { status: 'error', message: 'This signup could not be submitted.' }
+
+  const webhook = process.env.NEWSLETTER_WEBHOOK_URL
+  if (!webhook) {
+    return { status: 'error', message: 'Newsletter signups are not configured yet. Follow @Anvayeem on X for updates.' }
+  }
   try {
-    const payload = await getPayload({ config })
-    await payload.create({ collection: 'newsletter-subscribers', data: { email }, overrideAccess: false, context: { editorialSubmission: true }, depth: 0 })
+    const response = await fetch(webhook, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email }),
+    })
+    if (!response.ok) throw new Error('Request failed')
     return { status: 'success', message: 'Thanks. Your signup was saved.' }
   } catch {
-    return { status: 'error', message: 'Your signup could not be saved. If you already subscribed, no action is needed.' }
+    return { status: 'error', message: 'Your signup could not be saved. Please try again later.' }
   }
 }

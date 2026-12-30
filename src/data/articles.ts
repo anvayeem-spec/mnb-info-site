@@ -1,4 +1,4 @@
-export const siteOrigin = (process.env.NEXT_PUBLIC_SITE_URL || process.env.FIGMA_PUBLIC_URL || 'http://localhost:3000').replace(/\/+$/, '')
+export const siteOrigin = (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/+$/, '')
 export const siteDescription = 'MNB Info is an independent publication with simple guides to Web3, blockchain, smart contracts, dApps and more.'
 
 export const topics = [

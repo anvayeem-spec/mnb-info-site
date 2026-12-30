@@ -1,49 +1,36 @@
-import React from "react"
-import type { Metadata } from "next"
-import Script from "next/script"
-import { BodyCustomCode, renderHeadCustomCode } from "@/lib/make-custom-code"
-import {
-  makeSiteSettings,
-  sanitizeHtmlAttribute,
-} from "@/lib/make-site-settings"
-import "./styles.css"
-import { Footer, Header } from "@/components/Editorial"
-import { siteOrigin, siteDescription } from "@/data/articles"
+import React from 'react'
+import type { Metadata } from 'next'
+import Script from 'next/script'
+import './styles.css'
+import { Footer, Header } from '@/components/Editorial'
+import { siteDescription, siteOrigin } from '@/data/articles'
 
-const title = "MNB Info"
+const title = 'MNB Info'
 const description = siteDescription
-const favicon = makeSiteSettings.icons?.icon ?? "/favicon.svg"
-const socialImage = makeSiteSettings.openGraph?.image
-const googleAnalyticsId = sanitizeHtmlAttribute(
-  makeSiteSettings.analytics?.googleAnalyticsId,
-)
+const googleAnalyticsId = process.env.NEXT_PUBLIC_GA_ID?.replace(/[^a-zA-Z0-9_-]/g, '') || ''
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
-  title: { default: title, template: "%s | MNB Info" },
+  title: { default: title, template: '%s | MNB Info' },
   description,
-  robots:
-    makeSiteSettings.robots?.index === false
-      ? { follow: false, index: false }
-      : undefined,
-  icons: favicon
-    ? {
-        icon: [{ url: favicon, type: "image/svg+xml" }],
-        shortcut: favicon,
-        apple: "/mnb.svg",
-      }
-    : undefined,
+  icons: {
+    icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }],
+    shortcut: '/favicon.svg',
+    apple: '/mnb.svg',
+  },
   openGraph: {
     title,
     description,
-    images: socialImage ? [socialImage] : undefined,
+    siteName: 'MNB Info',
+    type: 'website',
+    images: ['/editorial/web3.webp'],
   },
-  twitter: socialImage
-    ? {
-        card: "summary_large_image",
-        images: [socialImage],
-      }
-    : undefined,
+  twitter: {
+    card: 'summary_large_image',
+    title,
+    description,
+    images: ['/editorial/web3.webp'],
+  },
 }
 
 export default function RootLayout({
@@ -51,23 +38,12 @@ export default function RootLayout({
 }: {
   children: React.ReactNode
 }) {
-  const language = sanitizeHtmlAttribute(makeSiteSettings.language) || "en"
-  const addBypassLinks = makeSiteSettings.accessibility?.addBypassLinks === true
-  const customScripts = makeSiteSettings.customScripts
-
   return (
-    <html lang={language}>
-      <head>
-        {renderHeadCustomCode(customScripts?.headStart, "head-start")}
-        {renderHeadCustomCode(customScripts?.headEnd, "head-end")}
-      </head>
+    <html lang="en">
       <body className="min-h-screen antialiased">
-        <BodyCustomCode html={customScripts?.bodyStart} />
-        {
-          <a className="figma-bypass-link" href={addBypassLinks ? "#root" : "#main"}>
-            Skip to content
-          </a>
-        }
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
         <div id="root" tabIndex={-1}>
           <Header />
           <main id="main" tabIndex={-1}>{children}</main>
@@ -79,7 +55,7 @@ export default function RootLayout({
               src={`https://www.googletagmanager.com/gtag/js?id=${googleAnalyticsId}`}
               strategy="afterInteractive"
             />
-            <Script id="figma-google-analytics" strategy="afterInteractive">
+            <Script id="google-analytics" strategy="afterInteractive">
               {`
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
@@ -89,7 +65,6 @@ gtag('config', ${JSON.stringify(googleAnalyticsId)});
             </Script>
           </>
         )}
-        <BodyCustomCode html={customScripts?.bodyEnd} />
       </body>
     </html>
   )
