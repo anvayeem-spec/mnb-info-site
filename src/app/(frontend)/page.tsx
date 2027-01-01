@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Artwork from '@/components/Artwork'
-import { AboutBlock, ContactBlock, Newsletter } from '@/components/Sections'
+import LearningChain from '@/components/LearningChain'
+import { ContactBlock, Newsletter } from '@/components/Sections'
 import { Arrow, ArticleGrid, Featured, TopicGrid, button, eyebrow, textLink, title, wrap } from '@/components/Editorial'
 import { siteDescription } from '@/data/articles'
 import { pageMetadata } from '@/lib/editorial-seo'
@@ -32,7 +33,7 @@ export default function HomePage() {
       <ArticleGrid />
     </section>
     <Featured />
-    <AboutBlock />
+    <LearningChain />
     <ContactBlock />
     <Newsletter />
   </div>
