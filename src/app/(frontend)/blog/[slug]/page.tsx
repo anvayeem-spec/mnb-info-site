@@ -32,9 +32,7 @@ export default async function ArticlePage({ params }: Props) {
   const minutes = readTime(a)
   const related = articles.filter(item => item.slug !== a.slug).sort((first, second) => Number(second.topic === a.topic) - Number(first.topic === a.topic)).slice(0, 2)
   const sharing = [
-    ['X', `https://twitter.com/intent/tweet?text=${encodeURIComponent(a.title)}&url=${encodeURIComponent(url)}`],
-    ['LinkedIn', `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`],
-    ['Telegram', `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(a.title)}`],
+    ['Twitter', `https://twitter.com/intent/tweet?text=${encodeURIComponent(a.title)}&url=${encodeURIComponent(url)}`],
   ]
   return <div className={`${wrap} pb-16`}>
     <article className="mx-auto max-w-[760px]">

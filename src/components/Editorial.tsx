@@ -38,12 +38,6 @@ export function Header() {
 }
 
 const footerNav = [['Home', '/'], ['Blog', '/blog'], ['Explore Topics', '/topics'], ['About', '/about'], ['Contact', '/contact']]
-const socials = [
-  ['YouTube', process.env.NEXT_PUBLIC_MNB_YOUTUBE],
-  ['LinkedIn', process.env.NEXT_PUBLIC_MNB_LINKEDIN],
-  ['X', process.env.NEXT_PUBLIC_MNB_X || authorProfileUrl],
-  ['Telegram', process.env.NEXT_PUBLIC_MNB_TELEGRAM],
-] as const
 
 export function Footer() {
   return <footer className="border-t border-rule bg-[#f2efe8]">
@@ -53,12 +47,11 @@ export function Footer() {
         <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5">{footerNav.map(([label, url]) => <Link key={url} href={url} className="inline-flex min-h-11 items-center text-sm font-medium hover:text-accent">{label}</Link>)}</nav>
         <div>
           <p className="text-sm font-semibold">Social channels</p>
-          <ul className="mt-1 flex flex-wrap gap-x-4 text-sm text-muted">{socials.map(([label, url]) => <li key={label}>{url ? <a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:text-accent">{label}</a> : <span>{label}</span>}</li>)}</ul>
-          {socials.some(([, url]) => !url) && <p className="mt-1 text-sm text-muted">Other profile links not provided.</p>}
+          <ul className="mt-1 flex flex-wrap gap-x-4 text-sm text-muted"><li><a href={authorProfileUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center hover:text-accent">Twitter</a></li></ul>
         </div>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-x-6 border-t border-rule py-3 text-sm text-muted">
-        <p className="py-2">© 2026 MNB Info. All rights reserved.</p>
+        <p className="py-2">© 2027 MNB Info. All rights reserved.</p>
         <div className="flex flex-wrap gap-x-5"><Link href="/privacy-policy" className="flex min-h-11 items-center hover:text-accent">Privacy Policy</Link><Link href="/disclaimer" className="flex min-h-11 items-center hover:text-accent">Disclaimer</Link></div>
       </div>
     </div>
